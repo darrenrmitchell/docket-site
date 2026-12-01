@@ -407,7 +407,7 @@ legend + .chips, legend + .hint { margin-top: 10px; }
 .foot-base { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--band-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: rgba(255,255,255,.5); }
 </style>
 </head>
-<body>
+<body data-landing-page="direct">
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href="#top" aria-label="Docket Health home">Docket <span>Health</span></a>
@@ -662,7 +662,7 @@ legend + .chips, legend + .hint { margin-top: 10px; }
         <form id="signup" novalidate>
           <div class="field" id="f-email">
             <label for="email">Email address</label>
-            <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            <input class="input ph-no-capture" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required data-ph-no-capture>
             <p class="err" id="err-email" hidden>Enter an email address like name@example.com.</p>
           </div>
 
@@ -940,7 +940,9 @@ document.querySelectorAll('[data-cta]').forEach(a => {
       consent_version: DOCKET_CONFIG.CONSENT_VERSION,
       consent_at: new Date().toISOString(),
       source: DOCKET_CONFIG.SOURCE,
-      referrer: document.referrer || ''
+      referrer: document.referrer || '',
+      landing_page: (document.body.dataset.landingPage || 'direct'),
+      referred_by: ($('referred_by') ? $('referred_by').value.trim() : '')
     }, utm());
 
     const btn = $('submit-btn');
